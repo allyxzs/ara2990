@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2990 · Host · Home Parties</title><meta name="description" content="Plan quantities per guest so nobody goes hungry and little is wasted.">
+<style>
+:root{--c:#e11d48;--soft:#fff1f2}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.bar{height:14px;background:#e7e5e4;border-radius:7px;overflow:hidden}.bar div{height:100%;background:var(--c)}
+</style></head><body class="layout0">
+<header><div class="icon">🎉</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="homeparties"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2990 · <a href="https://allyxzs.github.io/ara2999/" id="home"></a></footer>
+<script>
+const D={"num": 2990, "role": 0, "theme": "homeparties", "kind": "scale", "content": {"base": 10, "facts": [{"en": "Planning food and drink per guest, then multiplying by the guest count, is the simplest way to shop for a party.", "es": "Planificar comida y bebida por invitado y luego multiplicar por el número de invitados es la forma más simple de comprar para una fiesta.", "pt": "Planejar comida e bebida por convidado e depois multiplicar pelo número de convidados é a forma mais simples de comprar para uma festa."}, {"en": "Always offer water and a non-alcoholic option, and keep them visible and cold.", "es": "Ofrece siempre agua y una opción sin alcohol, y mantenlas visibles y frías.", "pt": "Sempre ofereça água e uma opção sem álcool, e mantenha tudo visível e gelado."}, {"en": "Ask guests in advance about allergies and dietary restrictions so everyone has something safe to eat.", "es": "Pregunta antes a los invitados por alergias y restricciones alimentarias para que todos tengan algo seguro que comer.", "pt": "Pergunte antes aos convidados sobre alergias e restrições alimentares para todo mundo ter algo seguro para comer."}, {"en": "Ice melts fast at parties; buying more than you think you need is usually wise.", "es": "El hielo se derrite rápido en las fiestas; comprar más de lo que crees necesitar suele ser sabio.", "pt": "O gelo derrete rápido em festas; comprar mais do que você acha que precisa costuma ser sábio."}, {"en": "Perishable food should not sit out for more than about two hours; refrigerate leftovers promptly.", "es": "La comida perecedera no debe estar fuera más de unas dos horas; refrigera las sobras enseguida.", "pt": "Comida perecível não deve ficar fora da geladeira por mais de cerca de duas horas; refrigere as sobras logo."}, {"en": "Warning neighbours in advance and respecting quiet hours keeps a home party friendly.", "es": "Avisar a los vecinos con antelación y respetar las horas de silencio mantiene la fiesta en casa en buen ambiente.", "pt": "Avisar os vizinhos com antecedência e respeitar o horário de silêncio mantém a festa em casa amigável."}], "items": [{"amount": 12, "detail": {"en": "Units per guest; mix of fried and baked types.", "es": "Unidades por invitado; mezcla de fritos y horneados.", "pt": "Unidades por convidado; mistura de fritos e assados."}, "name": {"en": "Savoury snacks", "es": "Bocaditos salados", "pt": "Salgadinhos"}}, {"amount": 0.5, "detail": {"en": "Litres per guest; serve well chilled.", "es": "Litros por invitado; sírvelo bien frío.", "pt": "Litros por convidado; sirva bem gelado."}, "name": {"en": "Soft drink / juice", "es": "Refresco / jugo", "pt": "Refrigerante / suco"}}, {"amount": 0.5, "detail": {"en": "Litres per guest; still and sparkling if possible.", "es": "Litros por invitado; sin gas y con gas, si es posible.", "pt": "Litros por convidado; sem gás e com gás, se possível."}, "name": {"en": "Water", "es": "Agua", "pt": "Água"}}, {"amount": 100, "detail": {"en": "Grams per guest; one generous slice each.", "es": "Gramos por invitado; una porción generosa para cada uno.", "pt": "Gramas por convidado; uma fatia generosa para cada um."}, "name": {"en": "Birthday cake", "es": "Tarta de cumpleaños", "pt": "Bolo de aniversário"}}, {"amount": 5, "detail": {"en": "Units per guest; offer at least two flavours.", "es": "Unidades por invitado; ofrece al menos dos sabores.", "pt": "Unidades por convidado; ofereça pelo menos dois sabores."}, "name": {"en": "Sweet treats (brigadeiros etc.)", "es": "Dulces (brigadeiros, etc.)", "pt": "Docinhos (brigadeiros etc.)"}}, {"amount": 3, "detail": {"en": "Units per guest; people lose track of their cup.", "es": "Unidades por invitado; la gente pierde su vaso de vista.", "pt": "Unidades por convidado; as pessoas perdem o copo de vista."}, "name": {"en": "Disposable cups", "es": "Vasos desechables", "pt": "Copos descartáveis"}}], "name": {"en": "Home Parties", "es": "Fiestas en casa", "pt": "Festas em Casa"}, "quiz": [{"answer": 1, "options": [{"en": "22", "es": "22", "pt": "22"}, {"en": "120", "es": "120", "pt": "120"}, {"en": "12", "es": "12", "pt": "12"}], "q": {"en": "A party has 10 guests and you plan 12 savoury snacks per guest. How many snacks?", "es": "Una fiesta tiene 10 invitados y planeas 12 bocaditos salados por invitado. ¿Cuántos bocaditos?", "pt": "Uma festa tem 10 convidados e você planeja 12 salgadinhos por convidado. Quantos salgadinhos?"}}, {"answer": 2, "options": [{"en": "Only soda", "es": "Solo refresco", "pt": "Só refrigerante"}, {"en": "Only alcohol", "es": "Solo alcohol", "pt": "Só álcool"}, {"en": "Water and a non-alcoholic option", "es": "Agua y una opción sin alcohol", "pt": "Água e uma opção sem álcool"}], "q": {"en": "What should every party offer to drink?", "es": "¿Qué debe ofrecer toda fiesta para beber?", "pt": "O que toda festa deve oferecer para beber?"}}, {"answer": 0, "options": [{"en": "About two hours at most", "es": "Unas dos horas como máximo", "pt": "Cerca de duas horas no máximo"}, {"en": "All night", "es": "Toda la noche", "pt": "A noite inteira"}, {"en": "Two days", "es": "Dos días", "pt": "Dois dias"}], "q": {"en": "How long can perishable food safely sit out?", "es": "¿Cuánto tiempo puede estar fuera la comida perecedera con seguridad?", "pt": "Por quanto tempo comida perecível pode ficar fora da geladeira com segurança?"}}], "tagline": {"en": "Plan quantities per guest so nobody goes hungry and little is wasted.", "es": "Planifica las cantidades por invitado para que nadie pase hambre y se desperdicie poco.", "pt": "Planeje as quantidades por convidado para ninguém passar fome e pouco ser desperdiçado."}, "terms": [{"def": {"en": "The list of people invited, used to plan quantities and space.", "es": "La lista de personas invitadas, usada para planificar cantidades y espacio.", "pt": "A lista de pessoas convidadas, usada para planejar quantidades e espaço."}, "term": {"en": "Guest list", "es": "Lista de invitados", "pt": "Lista de convidados"}}, {"def": {"en": "A request for guests to reply saying whether they will attend.", "es": "Una petición para que los invitados respondan si asistirán.", "pt": "Um pedido para os convidados responderem se vão comparecer."}, "term": {"en": "RSVP", "es": "Confirmación de asistencia", "pt": "Confirmação de presença"}}, {"def": {"en": "Small items eaten by hand without cutlery, common at parties.", "es": "Bocados pequeños que se comen con la mano, sin cubiertos, comunes en fiestas.", "pt": "Itens pequenos comidos com as mãos, sem talheres, comuns em festas."}, "term": {"en": "Finger food", "es": "Comida para picar", "pt": "Comida para comer com as mãos"}}, {"def": {"en": "Food remaining after the party; refrigerate it promptly and eat it soon.", "es": "Comida que queda después de la fiesta; refrigérala enseguida y cómetela pronto.", "pt": "Comida que sobra depois da festa; refrigere logo e consuma em breve."}, "term": {"en": "Leftovers", "es": "Sobras", "pt": "Sobras"}}], "unit": {"en": "per guest", "es": "por invitado", "pt": "por convidado"}}, "str": {"en": {"facts": "Home facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "total": "Total", "selected": "Selected", "glossary": "Key terms", "servings": "Servings / guests", "scaled": "Scaled amounts", "width": "Room width (m)", "length": "Room length (m)", "area": "Room area (m²):", "piece": "Piece", "share": "of the room", "lux": "Target light (lux)", "lumens": "Lumens needed (approx.):", "wake": "Wake-up time", "bedtimes": "Suggested bedtimes (90-min cycles + ~14 min to fall asleep):", "cycles": "cycles", "add": "Add", "item": "Item", "qty": "Qty", "price": "Price each", "records": "My records", "remove": "Remove", "grandTotal": "Estimated total:", "reference": "Reference list", "volume": "Home volume to pack (m³)", "boxVol": "Box volume (m³)", "boxes": "Boxes needed (approx.):", "goal": "Savings goal (BRL)", "months": "Months", "monthly": "Save per month:", "pagesLeft": "Pages left", "pagesDay": "Pages per day", "days": "Days to finish:", "finish": "Finish date (approx.):", "plan": "My plan", "generate": "Generate", "checklist": "Checklist", "logTitle": "Title", "logDetail": "Detail"}, "pt": {"facts": "Fatos da casa", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "total": "Total", "selected": "Selecionado", "glossary": "Termos-chave", "servings": "Porções / convidados", "scaled": "Quantidades ajustadas", "width": "Largura do cômodo (m)", "length": "Comprimento do cômodo (m)", "area": "Área do cômodo (m²):", "piece": "Móvel", "share": "do cômodo", "lux": "Luz desejada (lux)", "lumens": "Lúmens necessários (aprox.):", "wake": "Hora de acordar", "bedtimes": "Horários sugeridos para dormir (ciclos de 90 min + ~14 min para adormecer):", "cycles": "ciclos", "add": "Adicionar", "item": "Item", "qty": "Qtd.", "price": "Preço unitário", "records": "Meus registros", "remove": "Remover", "grandTotal": "Total estimado:", "reference": "Lista de referência", "volume": "Volume a embalar (m³)", "boxVol": "Volume da caixa (m³)", "boxes": "Caixas necessárias (aprox.):", "goal": "Meta de economia (R$)", "months": "Meses", "monthly": "Guardar por mês:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por dia", "days": "Dias para terminar:", "finish": "Data de término (aprox.):", "plan": "Meu plano", "generate": "Gerar", "checklist": "Checklist", "logTitle": "Título", "logDetail": "Detalhe"}, "es": {"facts": "Datos del hogar", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "total": "Total", "selected": "Seleccionado", "glossary": "Términos clave", "servings": "Porciones / invitados", "scaled": "Cantidades ajustadas", "width": "Ancho de la habitación (m)", "length": "Largo de la habitación (m)", "area": "Área de la habitación (m²):", "piece": "Mueble", "share": "de la habitación", "lux": "Luz deseada (lux)", "lumens": "Lúmenes necesarios (aprox.):", "wake": "Hora de despertar", "bedtimes": "Horarios sugeridos para dormir (ciclos de 90 min + ~14 min para dormirse):", "cycles": "ciclos", "add": "Añadir", "item": "Artículo", "qty": "Cant.", "price": "Precio unitario", "records": "Mis registros", "remove": "Quitar", "grandTotal": "Total estimado:", "reference": "Lista de referencia", "volume": "Volumen a embalar (m³)", "boxVol": "Volumen de la caja (m³)", "boxes": "Cajas necesarias (aprox.):", "goal": "Meta de ahorro (BRL)", "months": "Meses", "monthly": "Ahorrar por mes:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por día", "days": "Días para terminar:", "finish": "Fecha de fin (aprox.):", "plan": "Mi plan", "generate": "Generar", "checklist": "Lista", "logTitle": "Título", "logDetail": "Detalle"}}, "toolTitle": {"en": "Party quantity calculator", "pt": "Calculadora de quantidades da festa", "es": "Calculadora de cantidades de fiesta"}, "roleNames": {"en": "Host", "pt": "Anfitrião", "es": "Anfitrión"}};
+const NS='ara2990:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+function glossary(){return `<h3>${S().glossary}</h3>`+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+function reference(){return `<h3>${S().reference}</h3>`+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='scale'){
+  const base=C().base||1;
+  el.innerHTML=`<label>${S().servings} <input id="n" type="number" value="${base}" min="1"></label><h3>${S().scaled}</h3><div id="out"></div>`+glossary();
+  const upd=()=>{const f=Math.max(1,+$('n').value||base)/base;
+   $('out').innerHTML=C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong>: ${num(i.amount*f)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')};
+  $('n').oninput=upd;upd();
+ }
+ else if(k==='checklist'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<h3>${S().checklist}</h3>`+C().items.map((i,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></label>`).join('')+
+  `<div class="bar"><div id="bar" style="width:0%"></div></div><p id="tot"></p><button id="gen">${S().generate}</button><div class="card" id="out"></div>`+glossary();
+  const upd=()=>{const sel=[...el.querySelectorAll('.ck:checked')];const tot=sel.reduce((a,y)=>a+C().items[y.value].amount,0);
+   $('bar').style.width=(sel.length/C().items.length*100)+'%';
+   $('tot').textContent=S().selected+': '+sel.length+'/'+C().items.length+' · '+S().total+': '+num(tot)+' '+C().unit[lang];
+   localStorage.setItem(NS+'plan',JSON.stringify(sel.map(y=>+y.value)))};
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=upd);upd();
+  $('gen').onclick=()=>{const sel=[...el.querySelectorAll('.ck:checked')].map(y=>C().items[y.value].name[lang]);
+   $('out').textContent=S().plan+': '+(sel.join(' → ')||'—')};
+ }
+ else if(k==='area'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} m²)</option>`).join('')}</select></label>
+  <div class="card" id="info"></div><p id="out"></p><div class="bar"><div id="bar" style="width:0%"></div></div>`+reference()+glossary();
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);const i=C().items[$('sel').value];
+   const pct=Math.min(100,i.amount/area*100);$('bar').style.width=pct+'%';
+   $('info').innerHTML=`<strong>${escH(i.name[lang])}</strong><br><small>${escH(i.detail[lang])}</small>`;
+   $('out').textContent=S().area+' '+num(area)+' · '+i.name[lang]+' = '+num(pct)+'% '+S().share};
+  ['w','l','sel'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='lumens'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} lux)</option>`).join('')}</select></label>
+  <label>${S().lux} <input id="lux" type="number" value="300" min="10" step="10"></label><p id="out"></p>`+reference()+glossary();
+  $('sel').onchange=()=>{$('lux').value=C().items[$('sel').value].amount;upd()};
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);
+   $('out').textContent=S().area+' '+num(area)+' · '+S().lumens+' '+num(Math.round(area*Math.max(10,+$('lux').value)))};
+  ['w','l','lux'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='sleep'){
+  el.innerHTML=`<label>${S().wake} <input id="wake" type="time" value="07:00"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const [h,m]=($('wake').value||'07:00').split(':').map(Number);const wake=h*60+m;
+   const opts=[6,5,4].map(c=>{let t=(wake-c*90-14)%1440;if(t<0)t+=1440;
+    return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' ('+c+' '+S().cycles+')'});
+   $('out').textContent=S().bedtimes+' '+opts.join(' · ')};
+  $('wake').oninput=upd;upd();
+ }
+ else if(k==='shopping'){
+  el.innerHTML=`<label>${S().item} <input id="t1"></label><label>${S().qty} <input id="t2" type="number" value="1" min="1"></label>
+  <label>${S().price} <input id="t3" type="number" value="0" min="0" step="0.01"></label><button id="add">${S().add}</button>
+  <h3>${S().records}</h3><ul id="list"></ul><p id="tot"></p>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> × ${r.q} — ${num(r.q*r.p)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('tot').textContent=S().grandTotal+' '+num(a.reduce((s,r)=>s+r.q*r.p,0));
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'shop',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   a.push({t:$('t1').value,q:Math.max(1,+$('t2').value||1),p:Math.max(0,+$('t3').value||0)});
+   localStorage.setItem(NS+'shop',JSON.stringify(a));$('t1').value='';draw()};
+  draw();
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().logTitle} <input id="t1"></label><label>${S().logDetail} <input id="t2"></label>
+  <button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,d:$('t2').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  draw();
+ }
+ else if(k==='boxes'){
+  el.innerHTML=`<label>${S().volume} <input id="vol" type="number" value="6" min="0.1" step="0.1"></label>
+  <label>${S().boxVol} <input id="bv" type="number" value="0.06" min="0.01" step="0.01"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().boxes+' '+Math.ceil(Math.max(0.1,+$('vol').value)/Math.max(0.01,+$('bv').value))};
+  $('vol').oninput=upd;$('bv').oninput=upd;upd();
+ }
+ else if(k==='savings'){
+  el.innerHTML=`<label>${S().goal} <input id="goal" type="number" value="3000" min="1"></label>
+  <label>${S().months} <input id="mo" type="number" value="12" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().monthly+' '+num(Math.max(1,+$('goal').value)/Math.max(1,+$('mo').value))};
+  $('goal').oninput=upd;$('mo').oninput=upd;upd();
+ }
+ else if(k==='reading'){
+  el.innerHTML=`<label>${S().pagesLeft} <input id="pl" type="number" value="240" min="1"></label>
+  <label>${S().pagesDay} <input id="pd" type="number" value="20" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const days=Math.ceil(Math.max(1,+$('pl').value)/Math.max(1,+$('pd').value));
+   const d=new Date(Date.now()+days*86400000);
+   $('out').textContent=S().days+' '+days+' · '+S().finish+' '+d.toLocaleDateString()};
+  $('pl').oninput=upd;$('pd').oninput=upd;upd();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
