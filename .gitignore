@@ -1,0 +1,17 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local-first exports and private guest notes — never commit
+*.local.json
+exports/
+guest-notes/
+
+# Tooling
+node_modules/
+coverage/
+*.log
